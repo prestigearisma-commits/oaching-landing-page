@@ -1,24 +1,7 @@
 (function () {
   const CONTACT_EMAIL = "prestige.arisma@gmail.com";
-  const SUBJECTS = {
-    full: "Coaching sign-up: Pay in full",
-    weekly: "Coaching sign-up: Weekly payments",
-    later: "Coaching sign-up: Pay in full",
-  };
-
-  const checkout = window.PAYMENT_CHECKOUT || {};
   const leadEndpoint = "/api/lead";
-
-  function checkoutUrl(kind) {
-    if (kind === "weekly") {
-      return String(checkout.WEEKLY_URL || "").trim();
-    }
-    return String(checkout.PAY_IN_FULL_URL || "").trim();
-  }
-
-  function isHttpUrl(url) {
-    return /^https?:\/\//i.test(url);
-  }
+  const PAYMENT_OPTIONS = ["Pay in full", "4 weekly payments"];
 
   function mailtoHref(subject, body) {
     let href =
@@ -29,31 +12,6 @@
     if (body) href += "&body=" + encodeURIComponent(body);
     return href;
   }
-
-  function wireButton(button) {
-    const kind = button.getAttribute("data-pay");
-    if (!kind || !SUBJECTS[kind]) return;
-
-    const url = checkoutUrl(kind);
-    if (isHttpUrl(url)) {
-      button.setAttribute("href", url);
-      button.setAttribute("target", "_blank");
-      button.setAttribute("rel", "noopener noreferrer");
-    } else {
-      button.setAttribute("href", mailtoHref(SUBJECTS[kind]));
-      button.removeAttribute("target");
-      button.removeAttribute("rel");
-    }
-  }
-
-  function wireNote(note) {
-    const kind = note.getAttribute("data-checkout-soon");
-    if (!kind) return;
-    note.hidden = isHttpUrl(checkoutUrl(kind));
-  }
-
-  document.querySelectorAll("[data-pay]").forEach(wireButton);
-  document.querySelectorAll("[data-checkout-soon]").forEach(wireNote);
 
   const menuBtn = document.querySelector(".menu-btn");
   const nav = document.getElementById("site-nav");
@@ -91,6 +49,7 @@
       businessName: clean(data.get("businessName"), 160),
       automateFirst: clean(data.get("automateFirst"), 2000),
       preferredContact: clean(data.get("preferredContact"), 40),
+      paymentOption: clean(data.get("paymentOption"), 40),
       contactConsent: data.get("contactConsent") === "on",
     };
   }
@@ -104,6 +63,9 @@
     if (!lead.businessName) return "Enter your business name.";
     if (!lead.automateFirst) return "Tell us what you want to automate first.";
     if (!lead.preferredContact) return "Choose how you prefer to be contacted.";
+    if (PAYMENT_OPTIONS.indexOf(lead.paymentOption) === -1) {
+      return "Choose pay in full or 4 weekly payments.";
+    }
     if (!lead.contactConsent) {
       return "Confirm that our coaches may contact you about this request.";
     }
@@ -117,6 +79,7 @@
       "Business: " + lead.businessName,
       "Automate first: " + lead.automateFirst,
       "Preferred contact: " + lead.preferredContact,
+      "Payment option: " + lead.paymentOption,
     ].join("\n");
   }
 
@@ -137,6 +100,7 @@
         businessName: lead.businessName,
         automateFirst: lead.automateFirst,
         preferredContact: lead.preferredContact,
+        paymentOption: lead.paymentOption,
         tag: "Coaching Lead",
         label: "Coaching Lead",
         leadType: "Coaching Lead",

@@ -87,6 +87,7 @@ function validateLead(body) {
     businessName: clean(details.businessName, 160),
     automateFirst: clean(details.automateFirst, 2000),
     preferredContact: clean(details.preferredContact, 40),
+    paymentOption: clean(details.paymentOption, 40),
     contactConsent: body.emailConsent === true,
   };
   if (lead.honeypot) return { honeypot: true };
@@ -98,6 +99,9 @@ function validateLead(body) {
   if (!lead.businessName) return { error: "Enter your business name." };
   if (!lead.automateFirst) return { error: "Tell us what you want to automate first." };
   if (!lead.preferredContact) return { error: "Choose how you prefer to be contacted." };
+  if (lead.paymentOption !== "Pay in full" && lead.paymentOption !== "4 weekly payments") {
+    return { error: "Choose pay in full or 4 weekly payments." };
+  }
   if (!lead.contactConsent) {
     return { error: "Confirm that our coaches may contact you about this request." };
   }
@@ -112,6 +116,7 @@ function leadPayload(lead) {
     "Business: " + lead.businessName,
     "Automate first: " + lead.automateFirst,
     "Preferred contact: " + lead.preferredContact,
+    "Payment option: " + lead.paymentOption,
   ].join("\n");
   return {
     source: "Coaching landing page",
@@ -128,6 +133,7 @@ function leadPayload(lead) {
       businessName: lead.businessName,
       automateFirst: lead.automateFirst,
       preferredContact: lead.preferredContact,
+      paymentOption: lead.paymentOption,
       tag: "Coaching Lead",
       label: "Coaching Lead",
       leadType: "Coaching Lead",

@@ -2,14 +2,9 @@
 
 Public landing page for the coaching offer.
 
-## Payment URLs
+## Pricing
 
-Open `public/config.js`. Paste the Stripe Payment Links into:
-
-- `PAY_IN_FULL_URL` — pay in full ($1,500), also used by the Klarna / Affirm option
-- `WEEKLY_URL` — 4 weekly payments of $400
-
-Leave a value empty to keep the email fallback to `prestige.arisma@gmail.com`.
+The month is $1,500. Applicants choose to pay in full or in 4 weekly payments of $400. Payment is by Zelle after the application is approved.
 
 ## Lead form
 

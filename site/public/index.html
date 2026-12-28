@@ -74,7 +74,7 @@
         </nav>
         <div class="header-actions">
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-          <a class="btn btn-primary header-cta" href="#apply">Apply</a>
+          <a class="btn btn-primary header-cta" href="#apply">Apply now</a>
         </div>
       </div>
     </header>
@@ -102,13 +102,11 @@
               <li>$1,500</li>
             </ul>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#apply">Apply / Get started</a>
-              <a class="btn btn-secondary" href="#pricing">See payment options</a>
+              <a class="btn btn-primary" href="#apply">Apply now</a>
             </div>
             <p class="hero-note">
-              Not ready to pay? Send the short form. Our coaches will follow up.
-              After you pay, our coaches will email you within 24 hours to schedule
-              your first session and send your onboarding questionnaire.
+              Apply first. After you apply, we'll reach out within 1 business day.
+              Once you're approved, we'll send Zelle payment details to lock in your spot.
             </p>
           </div>
 
@@ -162,7 +160,7 @@
         <div class="wrap apply-wrap" id="apply">
           <form class="lead-form" data-lead-form novalidate>
             <div class="lead-form-head">
-              <p class="kicker">Apply / Get started</p>
+              <p class="kicker">Apply now</p>
               <h2>Tell our coaches what you want help with.</h2>
               <p>
                 You'll be matched with one of our coaches. Share a few details
@@ -199,6 +197,14 @@
                   <option value="Text message">Text message</option>
                 </select>
               </label>
+              <label class="lead-span">
+                Which payment option do you prefer?
+                <select name="paymentOption" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option value="Pay in full">Pay in full ($1,500)</option>
+                  <option value="4 weekly payments">4 weekly payments of $400</option>
+                </select>
+              </label>
             </div>
             <label class="hp" aria-hidden="true">
               Company website
@@ -208,15 +214,14 @@
               <input name="contactConsent" type="checkbox" required />
               <span>Our coaches may contact me about this request by the method I chose.</span>
             </label>
-            <button class="btn btn-primary btn-block" type="submit">Apply / Get started</button>
+            <button class="btn btn-primary btn-block" type="submit">Apply now</button>
+            <p class="lead-note">After you apply, we'll reach out within 1 business day. Once you're approved, we'll send Zelle payment details to lock in your spot.</p>
             <p class="lead-status" data-lead-status role="status" hidden></p>
             <div class="lead-thanks" data-lead-thanks hidden>
               <p class="kicker">Thank you</p>
               <h3>We have your request.</h3>
               <p>
-                Our coaches will follow up by the contact method you chose.
-                If you already know you want to start, you can still
-                <a href="#pricing">see payment options</a>.
+                After you apply, we'll reach out within 1 business day. Once you're approved, we'll send Zelle payment details to lock in your spot.
               </p>
             </div>
           </form>
@@ -332,19 +337,19 @@
           <div class="steps">
             <article class="card">
               <div class="step-num">1</div>
-              <h3>Choose how you want to pay</h3>
+              <h3>Apply now</h3>
               <p>
-                Pay in full, split it into weekly payments, or pay over time at
-                checkout if that option is approved for you.
+                Send the short application and tell us whether you prefer to pay
+                in full or in 4 weekly payments. Both are by Zelle, after approval.
               </p>
             </article>
             <article class="card">
               <div class="step-num">2</div>
               <h3>Get your onboarding questionnaire</h3>
               <p>
-                After you pay, you'll be matched with one of our coaches. Our
-                coaches will email you within 24 hours to schedule your first
-                session and send your onboarding questionnaire.
+                After you're approved and payment is received, you'll be matched
+                with one of our coaches. Our coaches will email you to schedule
+                your first session and send your onboarding questionnaire.
               </p>
             </article>
             <article class="card">
@@ -363,60 +368,23 @@
         <div class="wrap">
           <div class="section-head">
             <p class="kicker">Pricing</p>
-            <h2>One month of coaching. Three ways to pay.</h2>
+            <h2>$1,500 for the month.</h2>
             <p>
-              1:1 Business Automation Coaching, 1 Month. The coaching itself
-              is $1,500 for the month. Not ready to pay?
-              <a href="#apply">Send a short application</a> and our coaches will follow up.
+              1:1 Business Automation Coaching, 1 Month. Pay in full, or in
+              4 weekly payments of $400. Both are paid by Zelle after we approve
+              your application.
             </p>
           </div>
-          <div class="price-banner">
-            <strong>$1,500</strong>
-            <span>for one month · 8 hours of live 1:1 mentoring</span>
-          </div>
-          <div class="pricing-grid">
-            <article class="price-card featured">
-              <span class="badge">Best value</span>
-              <h3>Pay in full</h3>
-              <div class="amount">$1,500</div>
-              <p>One payment for the full month of coaching.</p>
-              <ul>
-                <li>2 hours a week for 4 weeks</li>
-                <li>Live on Zoom</li>
-                <li>Setup and teaching included</li>
-              </ul>
-              <a class="btn btn-primary btn-block" data-pay="full" href="mailto:prestige.arisma@gmail.com?subject=Coaching%20sign-up%3A%20Pay%20in%20full">Pay in full</a>
-              <p class="soon" data-checkout-soon="full">Secure card checkout coming soon</p>
-            </article>
-
-            <article class="price-card">
-              <h3>Weekly payments</h3>
-              <div class="amount">$400 <span>/ week</span></div>
-              <p>4 weekly payments of $400. $1,600 total.</p>
-              <ul>
-                <li>Same coaching month</li>
-                <li>Spread across 4 weeks</li>
-                <li>Live on Zoom</li>
-              </ul>
-              <a class="btn btn-secondary btn-block" data-pay="weekly" href="mailto:prestige.arisma@gmail.com?subject=Coaching%20sign-up%3A%20Weekly%20payments">Start weekly payments</a>
-              <p class="soon" data-checkout-soon="weekly">Secure card checkout coming soon</p>
-            </article>
-
-            <article class="price-card">
-              <h3>Pay over time</h3>
-              <div class="amount">Klarna <span>or Affirm</span></div>
-              <p>
-                Choose Klarna or Affirm on the pay-in-full checkout. Subject to
-                approval.
-              </p>
-              <ul>
-                <li>Uses the pay-in-full checkout</li>
-                <li>Approval is decided at checkout</li>
-                <li>Same coaching month</li>
-              </ul>
-              <a class="btn btn-secondary btn-block" data-pay="later" href="mailto:prestige.arisma@gmail.com?subject=Coaching%20sign-up%3A%20Pay%20in%20full">Continue to checkout</a>
-              <p class="soon" data-checkout-soon="later">Secure card checkout coming soon</p>
-            </article>
+          <div class="price-simple">
+            <div class="price-banner">
+              <strong>$1,500</strong>
+              <span>for one month · 8 hours of live 1:1 mentoring</span>
+            </div>
+            <ul class="price-options">
+              <li><strong>Pay in full:</strong> $1,500 by Zelle</li>
+              <li><strong>4 weekly payments:</strong> $400 each, by Zelle</li>
+            </ul>
+            <a class="btn btn-primary" href="#apply">Apply now</a>
           </div>
         </div>
       </section>
@@ -444,6 +412,10 @@
               <summary>What if I can't make a session?</summary>
               <p>Email us at <a href="mailto:prestige.arisma@gmail.com">prestige.arisma@gmail.com</a> and we'll reschedule.</p>
             </details>
+            <details>
+              <summary>How do I pay?</summary>
+              <p>Apply first. After you're approved, we send Zelle payment details. You can pay $1,500 in full, or $400 a week for 4 weeks.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -459,11 +431,10 @@
             </p>
             <form class="lead-form lead-form-final" data-lead-form novalidate>
               <div class="lead-form-head">
-                <p class="kicker">Apply / Get started</p>
+                <p class="kicker">Apply now</p>
                 <h3>Send a short application</h3>
                 <p>
-                  You'll be matched with one of our coaches. Or
-                  <a href="#pricing">see payment options</a> if you are ready to start.
+                  You'll be matched with one of our coaches after you're approved.
                 </p>
               </div>
               <div class="lead-fields">
@@ -496,6 +467,14 @@
                     <option value="Text message">Text message</option>
                   </select>
                 </label>
+                <label class="lead-span">
+                  Which payment option do you prefer?
+                  <select name="paymentOption" required>
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="Pay in full">Pay in full ($1,500)</option>
+                    <option value="4 weekly payments">4 weekly payments of $400</option>
+                  </select>
+                </label>
               </div>
               <label class="hp" aria-hidden="true">
                 Company website
@@ -505,15 +484,14 @@
                 <input name="contactConsent" type="checkbox" required />
                 <span>Our coaches may contact me about this request by the method I chose.</span>
               </label>
-              <button class="btn btn-primary btn-block" type="submit">Apply / Get started</button>
+              <button class="btn btn-primary btn-block" type="submit">Apply now</button>
+              <p class="lead-note">After you apply, we'll reach out within 1 business day. Once you're approved, we'll send Zelle payment details to lock in your spot.</p>
               <p class="lead-status" data-lead-status role="status" hidden></p>
               <div class="lead-thanks" data-lead-thanks hidden>
                 <p class="kicker">Thank you</p>
                 <h3>We have your request.</h3>
                 <p>
-                  Our coaches will follow up by the contact method you chose.
-                  If you already know you want to start, you can still
-                  <a href="#pricing">see payment options</a>.
+                  After you apply, we'll reach out within 1 business day. Once you're approved, we'll send Zelle payment details to lock in your spot.
                 </p>
               </div>
             </form>
@@ -535,7 +513,6 @@
       </div>
     </footer>
 
-    <script src="/config.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>
