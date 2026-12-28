@@ -6,7 +6,7 @@
     "We could not send your application. Please try again, or call or text (313) 910-8454.";
   const SALE_ENDS_AT = Date.parse("2027-01-06T04:59:00Z");
   const SALE_PRICE = "$1,127 New Year's sale";
-  const REGULAR_PRICE = "$1,500";
+  const REGULAR_PRICE = "$1,300";
 
   const menuBtn = document.querySelector(".menu-btn");
   const nav = document.getElementById("site-nav");
@@ -61,12 +61,12 @@
       );
     }
     document.querySelectorAll("[data-pay-full]").forEach(function (option) {
-      option.textContent = active ? "Pay in full ($1,127)" : "Pay in full ($1,500)";
+      option.textContent = active ? "Pay in full ($1,127)" : "Pay in full ($1,300)";
     });
     document.querySelectorAll("[data-pay-weekly]").forEach(function (option) {
       option.textContent = active
         ? "4 weekly payments of $281.75"
-        : "4 weekly payments of $400";
+        : "4 weekly payments of $325";
     });
     document.querySelectorAll("[data-price-quoted]").forEach(function (input) {
       input.value = priceQuoted();

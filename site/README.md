@@ -4,7 +4,7 @@ Public landing page for the coaching offer.
 
 ## Pricing
 
-The regular price is $1,500, or 4 weekly payments of $400. The New Year's sale is $1,127, or 4 weekly payments of $281.75, through Jan 5, 2027 at 11:59 PM America/Detroit. After that the page switches back to regular pricing on its own. Payment is by Zelle after the application is approved.
+The regular price is $1,300, or 4 weekly payments of $325. The New Year's sale is $1,127, or 4 weekly payments of $281.75, through Jan 5, 2027 at 11:59 PM America/Detroit. After that the page switches back to regular pricing on its own. Payment is by Zelle after the application is approved.
 
 ## Lead form
 

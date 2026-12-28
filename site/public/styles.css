@@ -615,6 +615,12 @@ h1 .line-purple {
   justify-self: start;
 }
 
+.plan-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .lead-form.is-sent .lead-form-head,
 .lead-form.is-sent .lead-fields,
 .lead-form.is-sent .lead-check,

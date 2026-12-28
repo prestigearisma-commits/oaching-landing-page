@@ -7,7 +7,7 @@ const SALE_ENDS_AT = Date.parse("2027-01-06T04:59:00Z");
 const hits = new Map();
 
 function currentPriceQuoted() {
-  return Date.now() <= SALE_ENDS_AT ? "$1,127 New Year's sale" : "$1,500";
+  return Date.now() <= SALE_ENDS_AT ? "$1,127 New Year's sale" : "$1,300";
 }
 
 function clean(value, max) {
