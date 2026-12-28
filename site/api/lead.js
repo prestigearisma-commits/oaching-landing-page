@@ -1,8 +1,6 @@
 const MAX_BODY = 16 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_POSTS = 8;
-const DEFAULT_LEAD_ENDPOINT_URL =
-  "https://services.leadconnectorhq.com/hooks/Ybepb5fnE0QZrT73PK9R/webhook-trigger/a3501f94-2ed3-5395-bf8c-641b09f8ed21";
+const MAX_POSTS = 5;
 const SALE_ENDS_AT = Date.parse("2027-01-06T04:59:00Z");
 const hits = new Map();
 
@@ -159,15 +157,15 @@ function leadPayload(lead) {
   };
 }
 
-function httpsUrl(value, fallback) {
-  const endpoint = String(value || fallback || "").trim();
+function httpsUrl(value) {
+  const endpoint = String(value || "").trim();
   if (/^https:\/\//i.test(endpoint)) return endpoint;
   if (/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(endpoint)) return endpoint;
   return "";
 }
 
 function leadEndpoint() {
-  return httpsUrl(process.env.LEAD_ENDPOINT_URL, DEFAULT_LEAD_ENDPOINT_URL);
+  return httpsUrl(process.env.LEAD_ENDPOINT_URL);
 }
 
 async function postJson(endpoint, payload) {
