@@ -3,8 +3,6 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_POSTS = 8;
 const DEFAULT_LEAD_ENDPOINT_URL =
   "https://services.leadconnectorhq.com/hooks/Ybepb5fnE0QZrT73PK9R/webhook-trigger/a3501f94-2ed3-5395-bf8c-641b09f8ed21";
-const DEFAULT_FORMSUBMIT_URL =
-  "https://formsubmit.co/ajax/prestige.arisma@gmail.com";
 const hits = new Map();
 
 function clean(value, max) {
@@ -164,10 +162,6 @@ function leadEndpoint() {
   return httpsUrl(process.env.LEAD_ENDPOINT_URL, DEFAULT_LEAD_ENDPOINT_URL);
 }
 
-function formSubmitEndpoint() {
-  return httpsUrl(process.env.FORMSUBMIT_URL, DEFAULT_FORMSUBMIT_URL);
-}
-
 async function postJson(endpoint, payload) {
   const controller = new AbortController();
   const timer = setTimeout(function () {
@@ -196,39 +190,8 @@ async function forwardLead(lead) {
   return response.ok;
 }
 
-async function sendFormSubmit(lead) {
-  const endpoint = formSubmitEndpoint();
-  if (!endpoint) return false;
-  const response = await postJson(endpoint, {
-    name: lead.name,
-    email: lead.email,
-    phone: lead.phone,
-    businessName: lead.businessName,
-    automateFirst: lead.automateFirst,
-    preferredContact: lead.preferredContact,
-    paymentOption: lead.paymentOption,
-    contactConsent: "yes",
-    _subject: "New coaching application: " + lead.name,
-    _template: "table",
-    _captcha: "false",
-  });
-  if (!response.ok) return false;
-  const text = await response.text();
-  if (!text) return true;
-  try {
-    const data = JSON.parse(text);
-    if (data && (data.success === false || data.success === "false")) return false;
-  } catch (err) {
-    return true;
-  }
-  return true;
-}
-
 async function deliverLead(lead) {
-  const results = await Promise.allSettled([forwardLead(lead), sendFormSubmit(lead)]);
-  return results.some(function (result) {
-    return result.status === "fulfilled" && result.value === true;
-  });
+  return forwardLead(lead);
 }
 
 module.exports = async function handler(req, res) {

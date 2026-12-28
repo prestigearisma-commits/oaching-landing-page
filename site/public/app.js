@@ -1,5 +1,6 @@
 (function () {
   const leadEndpoint = "/api/lead";
+  const formSubmitEndpoint = "https://formsubmit.co/ajax/prestige.arisma@gmail.com";
   const PAYMENT_OPTIONS = ["Pay in full", "4 weekly payments"];
   const SEND_ERROR =
     "We could not send your application. Please try again, or call or text (313) 910-8454.";
@@ -122,22 +123,63 @@
     form.reset();
   }
 
-  async function postLead(lead) {
+  async function postJson(url, payload) {
     const controller = new AbortController();
     const timer = setTimeout(function () {
       controller.abort();
     }, 20000);
     try {
-      const response = await fetch(leadEndpoint, {
+      const response = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(leadPayload(lead)),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      return response.ok;
+      return response;
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  async function postFormSubmit(lead) {
+    const response = await postJson(formSubmitEndpoint, {
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      businessName: lead.businessName,
+      automateFirst: lead.automateFirst,
+      preferredContact: lead.preferredContact,
+      paymentOption: lead.paymentOption,
+      contactConsent: "yes",
+      _subject: "New coaching application: " + lead.name,
+      _template: "table",
+      _captcha: "false",
+    });
+    if (!response.ok) return false;
+    const text = await response.text();
+    if (!text) return true;
+    try {
+      const data = JSON.parse(text);
+      if (data && (data.success === false || data.success === "false")) return false;
+    } catch (err) {
+      return true;
+    }
+    return true;
+  }
+
+  async function postLead(lead) {
+    const response = await postJson(leadEndpoint, leadPayload(lead));
+    return response.ok;
+  }
+
+  async function sendApplication(lead) {
+    const results = await Promise.allSettled([postFormSubmit(lead), postLead(lead)]);
+    return results.some(function (result) {
+      return result.status === "fulfilled" && result.value === true;
+    });
   }
 
   document.querySelectorAll("[data-lead-form]").forEach(function (form) {
@@ -160,7 +202,7 @@
       showStatus(form, "Sending…", true);
 
       try {
-        const sent = await postLead(lead);
+        const sent = await sendApplication(lead);
         if (!sent) throw new Error("lead-post-failed");
         showThanks(form);
         return;
