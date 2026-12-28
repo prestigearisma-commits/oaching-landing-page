@@ -4,7 +4,7 @@ Public landing page for the coaching offer.
 
 ## Payment URLs
 
-Open `config.js` at the top of the project. Paste the Stripe Payment Links into:
+Open `public/config.js`. Paste the Stripe Payment Links into:
 
 - `PAY_IN_FULL_URL` — pay in full ($1,500), also used by the Klarna / Affirm option
 - `WEEKLY_URL` — 4 weekly payments of $400
@@ -18,7 +18,8 @@ The form posts to `/api/lead`. The server forwards that request to the Lyte-X in
 ## Local preview
 
 ```bash
-LEAD_ENDPOINT_URL="" PORT=8000 node server.js
+npm run build
+PORT=8000 npm start
 ```
 
-Set `LEAD_ENDPOINT_URL` to the Lyte-X inbound webhook when you want local submissions to reach the CRM.
+Set `LEAD_ENDPOINT_URL` to the Lyte-X inbound webhook when you want local submissions to reach the CRM. The page still opens when that variable is unset.

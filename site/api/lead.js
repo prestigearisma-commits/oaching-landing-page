@@ -1,44 +1,36 @@
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-
-const ROOT = __dirname;
-const PORT = Number(process.env.PORT || 8080);
-const LEAD_ENDPOINT_URL = String(process.env.LEAD_ENDPOINT_URL || "").trim();
 const MAX_BODY = 16 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_POSTS = 8;
-
-const TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-};
-
 const hits = new Map();
 
-function send(res, status, body, type) {
-  res.writeHead(status, {
-    "Content-Type": type || "text/plain; charset=utf-8",
-    "Cache-Control": "no-store",
-  });
-  res.end(body);
+function clean(value, max) {
+  return String(value || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function digits(value) {
+  return String(value || "").replace(/\D/g, "");
 }
 
 function sendJson(res, status, payload) {
-  send(res, status, JSON.stringify(payload), "application/json; charset=utf-8");
+  if (typeof res.status === "function" && typeof res.json === "function") {
+    res.status(status).json(payload);
+    return;
+  }
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
+  res.end(JSON.stringify(payload));
 }
 
 function clientIp(req) {
-  const forwarded = String(req.headers["x-forwarded-for"] || "")
+  const forwarded = String((req.headers && req.headers["x-forwarded-for"]) || "")
     .split(",")[0]
     .trim();
-  return forwarded || req.socket.remoteAddress || "unknown";
+  return forwarded || (req.socket && req.socket.remoteAddress) || "unknown";
 }
 
 function allowPost(ip) {
@@ -55,18 +47,13 @@ function allowPost(ip) {
   return true;
 }
 
-function clean(value, max) {
-  return String(value || "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
-}
-
-function digits(value) {
-  return String(value || "").replace(/\D/g, "");
-}
-
 function readBody(req) {
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
+    return Promise.resolve(req.body);
+  }
+  if (typeof req.body === "string") {
+    return Promise.resolve(JSON.parse(req.body || "{}"));
+  }
   return new Promise(function (resolve, reject) {
     const chunks = [];
     let size = 0;
@@ -80,21 +67,26 @@ function readBody(req) {
       chunks.push(chunk);
     });
     req.on("end", function () {
-      resolve(Buffer.concat(chunks).toString("utf8"));
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"));
+      } catch (err) {
+        reject(err);
+      }
     });
     req.on("error", reject);
   });
 }
 
 function validateLead(body) {
+  const details = body.details && typeof body.details === "object" ? body.details : {};
   const lead = {
     honeypot: clean(body.companyWebsite, 80),
     name: clean(body.name, 120),
     email: clean(body.email, 160).toLowerCase(),
     phone: clean(body.phone, 40),
-    businessName: clean(body.details && body.details.businessName, 160),
-    automateFirst: clean(body.details && body.details.automateFirst, 2000),
-    preferredContact: clean(body.details && body.details.preferredContact, 40),
+    businessName: clean(details.businessName, 160),
+    automateFirst: clean(details.automateFirst, 2000),
+    preferredContact: clean(details.preferredContact, 40),
     contactConsent: body.emailConsent === true,
   };
   if (lead.honeypot) return { honeypot: true };
@@ -151,17 +143,15 @@ function leadPayload(lead) {
   };
 }
 
-function endpointReady() {
-  return /^https:\/\//i.test(LEAD_ENDPOINT_URL);
-}
-
 async function forwardLead(lead) {
+  const endpoint = String(process.env.LEAD_ENDPOINT_URL || "").trim();
+  if (!/^https:\/\//i.test(endpoint)) return null;
   const controller = new AbortController();
   const timer = setTimeout(function () {
     controller.abort();
   }, 8000);
   try {
-    const response = await fetch(LEAD_ENDPOINT_URL, {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(leadPayload(lead)),
@@ -173,20 +163,19 @@ async function forwardLead(lead) {
   }
 }
 
-async function handleLead(req, res) {
-  if (!allowPost(clientIp(req))) {
-    sendJson(res, 429, { ok: false });
+module.exports = async function handler(req, res) {
+  if (req.method !== "POST") {
+    sendJson(res, 405, { ok: false });
     return;
   }
-  const type = String(req.headers["content-type"] || "");
-  if (!type.toLowerCase().includes("application/json")) {
-    sendJson(res, 415, { ok: false });
+  if (!allowPost(clientIp(req))) {
+    sendJson(res, 429, { ok: false });
     return;
   }
 
   let parsed;
   try {
-    parsed = JSON.parse(await readBody(req));
+    parsed = await readBody(req);
   } catch (err) {
     sendJson(res, 400, { ok: false });
     return;
@@ -205,66 +194,15 @@ async function handleLead(req, res) {
     sendJson(res, 400, { ok: false });
     return;
   }
-  if (!endpointReady()) {
-    sendJson(res, 503, { ok: false });
-    return;
-  }
 
   try {
     const sent = await forwardLead(checked.lead);
+    if (sent === null) {
+      sendJson(res, 503, { ok: false });
+      return;
+    }
     sendJson(res, sent ? 200 : 502, { ok: sent });
   } catch (err) {
     sendJson(res, 502, { ok: false });
   }
-}
-
-function serveFile(req, res) {
-  let urlPath = "/";
-  try {
-    urlPath = decodeURIComponent(String(req.url || "/").split("?")[0]);
-  } catch (err) {
-    send(res, 400, "Bad request");
-    return;
-  }
-  if (urlPath === "/") urlPath = "/index.html";
-  const filePath = path.normalize(path.join(ROOT, urlPath));
-  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
-    send(res, 403, "Forbidden");
-    return;
-  }
-  const base = path.basename(filePath);
-  if (base === "server.js" || base === "package.json") {
-    send(res, 404, "Not found");
-    return;
-  }
-  fs.readFile(filePath, function (err, data) {
-    if (err) {
-      send(res, 404, "Not found");
-      return;
-    }
-    const type = TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
-    res.writeHead(200, { "Content-Type": type });
-    res.end(data);
-  });
-}
-
-const server = http.createServer(function (req, res) {
-  const urlPath = String(req.url || "/").split("?")[0];
-  if (urlPath === "/api/lead") {
-    if (req.method !== "POST") {
-      sendJson(res, 405, { ok: false });
-      return;
-    }
-    handleLead(req, res);
-    return;
-  }
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    send(res, 405, "Method not allowed");
-    return;
-  }
-  serveFile(req, res);
-});
-
-server.listen(PORT, "0.0.0.0", function () {
-  console.log("Listening on " + PORT);
-});
+};
