@@ -7,7 +7,7 @@
   };
 
   const checkout = window.PAYMENT_CHECKOUT || {};
-  const leadEndpoint = String(window.LEAD_ENDPOINT_URL || "").trim();
+  const leadEndpoint = "/api/lead";
 
   function checkoutUrl(kind) {
     if (kind === "weekly") {
@@ -218,20 +218,10 @@
       showStatus(form, "Sending…", true);
 
       try {
-        if (isHttpUrl(leadEndpoint)) {
-          const sent = await postLead(lead);
-          if (!sent) throw new Error("lead-post-failed");
-          showThanks(form);
-          return;
-        }
-        openMailto(lead);
-        showStatus(
-          form,
-          "Your email app should open with this request. If it does not, email " +
-            CONTACT_EMAIL +
-            ".",
-          true
-        );
+        const sent = await postLead(lead);
+        if (!sent) throw new Error("lead-post-failed");
+        showThanks(form);
+        return;
       } catch (err) {
         openMailto(lead);
         showStatus(

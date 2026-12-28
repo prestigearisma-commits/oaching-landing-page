@@ -13,10 +13,12 @@ Leave a value empty to keep the email fallback to `prestige.arisma@gmail.com`.
 
 ## Lead form
 
-`LEAD_ENDPOINT_URL` in `config.js` is the Lyte-X inbound webhook. The form posts the same JSON shape the Prestige Financial website uses, labeled as a Coaching Lead from the Coaching landing page. If the URL is empty, or the post fails, the form falls back to email at `prestige.arisma@gmail.com`.
+The form posts to `/api/lead`. The server forwards that request to the Lyte-X inbound webhook in the `LEAD_ENDPOINT_URL` environment variable, using the same JSON shape the Prestige Financial website uses, labeled as a Coaching Lead from the Coaching landing page. If that variable is empty, or the post fails, the form falls back to email at `prestige.arisma@gmail.com`.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+LEAD_ENDPOINT_URL="" PORT=8000 node server.js
 ```
+
+Set `LEAD_ENDPOINT_URL` to the Lyte-X inbound webhook when you want local submissions to reach the CRM.

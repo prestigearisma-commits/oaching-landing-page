@@ -11,11 +11,3 @@ window.PAYMENT_CHECKOUT = {
   PAY_IN_FULL_URL: "",
   WEEKLY_URL: "",
 };
-
-/**
- * Lyte-X inbound webhook used by the Prestige Financial website.
- * The coaching form posts the same JSON shape to this URL.
- * Leave it as "" to fall back to email at prestige.arisma@gmail.com.
- */
-window.LEAD_ENDPOINT_URL =
-  "https://services.leadconnectorhq.com/hooks/Ybepb5fnE0QZrT73PK9R/webhook-trigger/a3501f94-2ed3-5395-bf8c-641b09f8ed21";
