@@ -358,6 +358,123 @@ h1 .line-purple {
   font-size: 0.92rem;
 }
 
+.apply-wrap {
+  margin-top: 28px;
+  scroll-margin-top: 84px;
+}
+
+.lead-form {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid rgba(46, 230, 214, 0.28);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.lead-form-final {
+  margin-top: 8px;
+}
+
+.lead-form-head h2,
+.lead-form-head h3 {
+  margin-bottom: 8px;
+}
+
+.lead-form-head p,
+.lead-thanks p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lead-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.lead-form label {
+  display: grid;
+  gap: 6px;
+  color: #e7ecfa;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lead-form input,
+.lead-form textarea,
+.lead-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(5, 6, 15, 0.72);
+  color: var(--ink);
+  font: 500 1rem var(--font);
+}
+
+.lead-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus,
+.lead-form select:focus {
+  outline: 2px solid rgba(46, 230, 214, 0.7);
+  outline-offset: 1px;
+}
+
+.lead-check {
+  grid-template-columns: 22px 1fr;
+  align-items: start;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lead-check input {
+  width: 18px;
+  min-height: 18px;
+  margin-top: 3px;
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.lead-status {
+  margin: 0;
+  color: var(--pink-2);
+  font-size: 0.92rem;
+}
+
+.lead-status.ok {
+  color: var(--teal-2);
+}
+
+.lead-thanks h3 {
+  margin: 4px 0 8px;
+}
+
+.lead-form.is-sent .lead-form-head,
+.lead-form.is-sent .lead-fields,
+.lead-form.is-sent .lead-check,
+.lead-form.is-sent .btn,
+.lead-form.is-sent .lead-status {
+  display: none;
+}
+
+.final-cta .lead-form {
+  margin-top: 8px;
+}
+
 .visual {
   position: relative;
   min-height: 320px;
@@ -808,6 +925,14 @@ details p {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
+  }
+
+  .lead-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lead-span {
+    grid-column: 1 / -1;
   }
 
   .cards.three,

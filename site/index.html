@@ -68,12 +68,13 @@
           <a href="#for-you">Who it's for</a>
           <a href="#included">What you get</a>
           <a href="#how">How it works</a>
+          <a href="#apply">Apply</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div class="header-actions">
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-          <a class="btn btn-primary header-cta" href="#pricing">See pricing</a>
+          <a class="btn btn-primary header-cta" href="#apply">Apply</a>
         </div>
       </div>
     </header>
@@ -101,10 +102,11 @@
               <li>$1,500</li>
             </ul>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#pricing">See payment options</a>
-              <a class="btn btn-secondary" href="mailto:prestige.arisma@gmail.com">Email us</a>
+              <a class="btn btn-primary" href="#apply">Apply / Get started</a>
+              <a class="btn btn-secondary" href="#pricing">See payment options</a>
             </div>
             <p class="hero-note">
+              Not ready to pay? Send the short form. Our coaches will follow up.
               After you pay, our coaches will email you within 24 hours to schedule
               your first session and send your onboarding questionnaire.
             </p>
@@ -156,6 +158,68 @@
             </div>
             <div class="float-card two">Live on Zoom</div>
           </div>
+        </div>
+        <div class="wrap apply-wrap" id="apply">
+          <form class="lead-form" data-lead-form novalidate>
+            <div class="lead-form-head">
+              <p class="kicker">Apply / Get started</p>
+              <h2>Tell our coaches what you want help with.</h2>
+              <p>
+                You'll be matched with one of our coaches. Share a few details
+                and we'll follow up by the contact method you prefer.
+              </p>
+            </div>
+            <div class="lead-fields">
+              <label>
+                Name
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" autocomplete="tel" required />
+              </label>
+              <label>
+                Business name
+                <input name="businessName" type="text" autocomplete="organization" required />
+              </label>
+              <label class="lead-span">
+                What do you want to automate first?
+                <textarea name="automateFirst" rows="3" required></textarea>
+              </label>
+              <label class="lead-span">
+                Preferred contact method
+                <select name="preferredContact" required>
+                  <option value="" disabled selected>Choose one</option>
+                  <option value="Email">Email</option>
+                  <option value="Phone call">Phone call</option>
+                  <option value="Text message">Text message</option>
+                </select>
+              </label>
+            </div>
+            <label class="hp" aria-hidden="true">
+              Company website
+              <input name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+            <label class="lead-check">
+              <input name="contactConsent" type="checkbox" required />
+              <span>Our coaches may contact me about this request by the method I chose.</span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">Apply / Get started</button>
+            <p class="lead-status" data-lead-status role="status" hidden></p>
+            <div class="lead-thanks" data-lead-thanks hidden>
+              <p class="kicker">Thank you</p>
+              <h3>We have your request.</h3>
+              <p>
+                Our coaches will follow up by the contact method you chose.
+                If you already know you want to start, you can still
+                <a href="#pricing">see payment options</a>.
+              </p>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -302,7 +366,8 @@
             <h2>One month of coaching. Three ways to pay.</h2>
             <p>
               1:1 Business Automation Coaching, 1 Month. The coaching itself
-              is $1,500 for the month.
+              is $1,500 for the month. Not ready to pay?
+              <a href="#apply">Send a short application</a> and our coaches will follow up.
             </p>
           </div>
           <div class="price-banner">
@@ -392,7 +457,66 @@
               One month. Two hours a week. Live on Zoom with your coach, while
               they set up your business and teach you how to run it.
             </p>
-            <a class="btn btn-primary" href="#pricing">See payment options</a>
+            <form class="lead-form lead-form-final" data-lead-form novalidate>
+              <div class="lead-form-head">
+                <p class="kicker">Apply / Get started</p>
+                <h3>Send a short application</h3>
+                <p>
+                  You'll be matched with one of our coaches. Or
+                  <a href="#pricing">see payment options</a> if you are ready to start.
+                </p>
+              </div>
+              <div class="lead-fields">
+                <label>
+                  Name
+                  <input name="name" type="text" autocomplete="name" required />
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" autocomplete="email" required />
+                </label>
+                <label>
+                  Phone
+                  <input name="phone" type="tel" autocomplete="tel" required />
+                </label>
+                <label>
+                  Business name
+                  <input name="businessName" type="text" autocomplete="organization" required />
+                </label>
+                <label class="lead-span">
+                  What do you want to automate first?
+                  <textarea name="automateFirst" rows="3" required></textarea>
+                </label>
+                <label class="lead-span">
+                  Preferred contact method
+                  <select name="preferredContact" required>
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="Email">Email</option>
+                    <option value="Phone call">Phone call</option>
+                    <option value="Text message">Text message</option>
+                  </select>
+                </label>
+              </div>
+              <label class="hp" aria-hidden="true">
+                Company website
+                <input name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+              <label class="lead-check">
+                <input name="contactConsent" type="checkbox" required />
+                <span>Our coaches may contact me about this request by the method I chose.</span>
+              </label>
+              <button class="btn btn-primary btn-block" type="submit">Apply / Get started</button>
+              <p class="lead-status" data-lead-status role="status" hidden></p>
+              <div class="lead-thanks" data-lead-thanks hidden>
+                <p class="kicker">Thank you</p>
+                <h3>We have your request.</h3>
+                <p>
+                  Our coaches will follow up by the contact method you chose.
+                  If you already know you want to start, you can still
+                  <a href="#pricing">see payment options</a>.
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </section>
