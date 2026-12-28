@@ -724,6 +724,45 @@ h2 {
   font-size: 1.02rem;
 }
 
+.section-cta {
+  margin-top: 24px;
+}
+
+.included-cta {
+  margin: 0 0 18px;
+}
+
+.timeline,
+.bot-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.bot-card h3 {
+  margin-bottom: 0;
+}
+
+.bot-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  color: #071018;
+  background: linear-gradient(135deg, var(--teal), #9af7ee);
+}
+
+.bot-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .cards {
   display: grid;
   gap: 14px;
@@ -1015,8 +1054,13 @@ details p {
   }
 
   .cards.three,
-  .steps {
+  .steps,
+  .bot-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .timeline {
+    grid-template-columns: 1fr 1fr;
   }
 
   .cards.two,

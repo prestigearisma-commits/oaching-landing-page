@@ -78,6 +78,8 @@
   }
 
   applySaleState();
+  window.addEventListener("resize", applySaleState);
+  window.addEventListener("load", applySaleState);
   setInterval(applySaleState, 1000);
 
   function clean(value, max) {
