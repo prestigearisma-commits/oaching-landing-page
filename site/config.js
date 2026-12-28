@@ -1,5 +1,5 @@
 /**
- * Payment checkout URLs for Coach Rizzi's coaching page.
+ * Payment checkout URLs for the 1:1 Business Automation Coaching page.
  *
  * Paste the Stripe Payment Links here when they are ready.
  * Leave a value as "" to keep the email sign-up fallback.

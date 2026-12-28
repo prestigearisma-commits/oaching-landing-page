@@ -1,6 +1,6 @@
-# Rizzi 1:1 Business Automation Coaching
+# 1:1 Business Automation Coaching
 
-Public landing page for Coach Rizzi (Arisma Johnson).
+Public landing page for the coaching offer.
 
 ## Payment URLs
 
