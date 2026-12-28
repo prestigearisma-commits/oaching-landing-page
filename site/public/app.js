@@ -4,6 +4,9 @@
   const PAYMENT_OPTIONS = ["Pay in full", "4 weekly payments"];
   const SEND_ERROR =
     "We could not send your application. Please try again, or call or text (313) 910-8454.";
+  const SALE_ENDS_AT = Date.parse("2027-01-06T04:59:00Z");
+  const SALE_PRICE = "$1,127 New Year's sale";
+  const REGULAR_PRICE = "$1,500";
 
   const menuBtn = document.querySelector(".menu-btn");
   const nav = document.getElementById("site-nav");
@@ -19,6 +22,63 @@
       });
     });
   }
+
+  function saleIsActive() {
+    return Date.now() <= SALE_ENDS_AT;
+  }
+
+  function priceQuoted() {
+    return saleIsActive() ? SALE_PRICE : REGULAR_PRICE;
+  }
+
+  function formatCountdown(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+    return (
+      "Ends in " +
+      days +
+      "d " +
+      String(hours).padStart(2, "0") +
+      "h " +
+      String(minutes).padStart(2, "0") +
+      "m " +
+      String(seconds).padStart(2, "0") +
+      "s"
+    );
+  }
+
+  function applySaleState() {
+    const active = saleIsActive();
+    document.documentElement.classList.toggle("sale-on", active);
+    const banner = document.getElementById("sale-banner");
+    if (banner) {
+      document.documentElement.style.setProperty(
+        "--sale-banner-height",
+        active ? banner.offsetHeight + "px" : "0px"
+      );
+    }
+    document.querySelectorAll("[data-pay-full]").forEach(function (option) {
+      option.textContent = active ? "Pay in full ($1,127)" : "Pay in full ($1,500)";
+    });
+    document.querySelectorAll("[data-pay-weekly]").forEach(function (option) {
+      option.textContent = active
+        ? "4 weekly payments of $281.75"
+        : "4 weekly payments of $400";
+    });
+    document.querySelectorAll("[data-price-quoted]").forEach(function (input) {
+      input.value = priceQuoted();
+    });
+    const countdown = document.querySelector("[data-sale-countdown]");
+    if (countdown && active) {
+      countdown.textContent = formatCountdown(SALE_ENDS_AT - Date.now());
+    }
+  }
+
+  applySaleState();
+  setInterval(applySaleState, 1000);
 
   function clean(value, max) {
     return String(value || "")
@@ -42,6 +102,7 @@
       automateFirst: clean(data.get("automateFirst"), 2000),
       preferredContact: clean(data.get("preferredContact"), 40),
       paymentOption: clean(data.get("paymentOption"), 40),
+      priceQuoted: priceQuoted(),
       contactConsent: data.get("contactConsent") === "on",
     };
   }
@@ -72,6 +133,7 @@
       "Automate first: " + lead.automateFirst,
       "Preferred contact: " + lead.preferredContact,
       "Payment option: " + lead.paymentOption,
+      "Price quoted: " + lead.priceQuoted,
     ].join("\n");
   }
 
@@ -93,6 +155,7 @@
         automateFirst: lead.automateFirst,
         preferredContact: lead.preferredContact,
         paymentOption: lead.paymentOption,
+        priceQuoted: lead.priceQuoted,
         tag: "Coaching Lead",
         label: "Coaching Lead",
         leadType: "Coaching Lead",
@@ -153,6 +216,7 @@
       automateFirst: lead.automateFirst,
       preferredContact: lead.preferredContact,
       paymentOption: lead.paymentOption,
+      priceQuoted: lead.priceQuoted,
       contactConsent: "yes",
       _subject: "New coaching application: " + lead.name,
       _template: "table",

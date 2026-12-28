@@ -33,6 +33,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <script>
+      if (Date.now() <= Date.parse("2027-01-06T04:59:00Z")) {
+        document.documentElement.classList.add("sale-on");
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,6 +59,13 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+
+    <div class="sale-banner" id="sale-banner">
+      <div class="wrap sale-banner-inner">
+        <p>New Year's Sale: $1,127 (reg. $1,500), ends Jan 5</p>
+        <p class="sale-countdown" data-sale-countdown>Ends in --</p>
+      </div>
+    </div>
 
     <header class="site-header">
       <div class="wrap header-inner">
@@ -99,7 +111,10 @@
               <li>2 hours a week</li>
               <li>4 weeks · 8 hours total</li>
               <li>Live on Zoom</li>
-              <li>$1,500</li>
+              <li>
+                <span class="regular-only">$1,500</span>
+                <span class="sale-only"><s>$1,500</s> $1,127</span>
+              </li>
             </ul>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#apply">Apply now</a>
@@ -201,11 +216,12 @@
                 Which payment option do you prefer?
                 <select name="paymentOption" required>
                   <option value="" disabled selected>Choose one</option>
-                  <option value="Pay in full">Pay in full ($1,500)</option>
-                  <option value="4 weekly payments">4 weekly payments of $400</option>
+                  <option value="Pay in full" data-pay-full>Pay in full ($1,500)</option>
+                  <option value="4 weekly payments" data-pay-weekly>4 weekly payments of $400</option>
                 </select>
               </label>
             </div>
+            <input type="hidden" name="priceQuoted" value="$1,500" data-price-quoted />
             <label class="hp" aria-hidden="true">
               Company website
               <input name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
@@ -368,21 +384,32 @@
         <div class="wrap">
           <div class="section-head">
             <p class="kicker">Pricing</p>
-            <h2>$1,500 for the month.</h2>
+            <h2>
+              <span class="regular-only">$1,500 for the month.</span>
+              <span class="sale-only"><s>$1,500</s> $1,127 for the month.</span>
+            </h2>
             <p>
-              1:1 Business Automation Coaching, 1 Month. Pay in full, or in
+              <span class="regular-only">1:1 Business Automation Coaching, 1 Month. Pay in full, or in
               4 weekly payments of $400. Both are paid by Zelle after we approve
-              your application.
+              your application.</span>
+              <span class="sale-only">1:1 Business Automation Coaching, 1 Month. New Year's sale through Jan 5: pay $1,127 in full, or in
+              4 weekly payments of $281.75. Regular price is $1,500, or 4 weekly payments of $400. Both are paid by Zelle after we approve
+              your application.</span>
             </p>
           </div>
           <div class="price-simple">
             <div class="price-banner">
-              <strong>$1,500</strong>
+              <strong>
+                <span class="regular-only">$1,500</span>
+                <span class="sale-only"><s>$1,500</s> $1,127</span>
+              </strong>
               <span>for one month · 8 hours of live 1:1 mentoring</span>
             </div>
             <ul class="price-options">
-              <li><strong>Pay in full:</strong> $1,500 by Zelle</li>
-              <li><strong>4 weekly payments:</strong> $400 each, by Zelle</li>
+              <li class="regular-only"><strong>Pay in full:</strong> $1,500 by Zelle</li>
+              <li class="regular-only"><strong>4 weekly payments:</strong> $400 each, by Zelle</li>
+              <li class="sale-only"><strong>Pay in full:</strong> <s>$1,500</s> $1,127 by Zelle</li>
+              <li class="sale-only"><strong>4 weekly payments:</strong> <s>$400</s> $281.75 each, by Zelle</li>
             </ul>
             <a class="btn btn-primary" href="#apply">Apply now</a>
           </div>
@@ -414,7 +441,10 @@
             </details>
             <details>
               <summary>How do I pay?</summary>
-              <p>Apply first. After you're approved, we send Zelle payment details. You can pay $1,500 in full, or $400 a week for 4 weeks.</p>
+              <p>
+                <span class="regular-only">Apply first. After you're approved, we send Zelle payment details. You can pay $1,500 in full, or $400 a week for 4 weeks.</span>
+                <span class="sale-only">Apply first. After you're approved, we send Zelle payment details. Through Jan 5, the New Year's sale price is $1,127 in full, or $281.75 a week for 4 weeks. The regular price is $1,500, or $400 a week for 4 weeks.</span>
+              </p>
             </details>
           </div>
         </div>
@@ -471,11 +501,12 @@
                   Which payment option do you prefer?
                   <select name="paymentOption" required>
                     <option value="" disabled selected>Choose one</option>
-                    <option value="Pay in full">Pay in full ($1,500)</option>
-                    <option value="4 weekly payments">4 weekly payments of $400</option>
+                    <option value="Pay in full" data-pay-full>Pay in full ($1,500)</option>
+                    <option value="4 weekly payments" data-pay-weekly>4 weekly payments of $400</option>
                   </select>
                 </label>
               </div>
+              <input type="hidden" name="priceQuoted" value="$1,500" data-price-quoted />
               <label class="hp" aria-hidden="true">
                 Company website
                 <input name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />

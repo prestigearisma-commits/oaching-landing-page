@@ -3,7 +3,12 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_POSTS = 8;
 const DEFAULT_LEAD_ENDPOINT_URL =
   "https://services.leadconnectorhq.com/hooks/Ybepb5fnE0QZrT73PK9R/webhook-trigger/a3501f94-2ed3-5395-bf8c-641b09f8ed21";
+const SALE_ENDS_AT = Date.parse("2027-01-06T04:59:00Z");
 const hits = new Map();
+
+function currentPriceQuoted() {
+  return Date.now() <= SALE_ENDS_AT ? "$1,127 New Year's sale" : "$1,500";
+}
 
 function clean(value, max) {
   return String(value || "")
@@ -90,6 +95,7 @@ function validateLead(body) {
     automateFirst: clean(details.automateFirst, 2000),
     preferredContact: clean(details.preferredContact, 40),
     paymentOption: clean(details.paymentOption, 40),
+    priceQuoted: currentPriceQuoted(),
     contactConsent: body.emailConsent === true,
   };
   if (lead.honeypot) return { honeypot: true };
@@ -119,6 +125,7 @@ function leadPayload(lead) {
     "Automate first: " + lead.automateFirst,
     "Preferred contact: " + lead.preferredContact,
     "Payment option: " + lead.paymentOption,
+    "Price quoted: " + lead.priceQuoted,
   ].join("\n");
   return {
     source: "Coaching landing page",
@@ -136,6 +143,7 @@ function leadPayload(lead) {
       automateFirst: lead.automateFirst,
       preferredContact: lead.preferredContact,
       paymentOption: lead.paymentOption,
+      priceQuoted: lead.priceQuoted,
       tag: "Coaching Lead",
       label: "Coaching Lead",
       leadType: "Coaching Lead",
