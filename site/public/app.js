@@ -1,17 +1,8 @@
 (function () {
-  const CONTACT_EMAIL = "prestige.arisma@gmail.com";
   const leadEndpoint = "/api/lead";
   const PAYMENT_OPTIONS = ["Pay in full", "4 weekly payments"];
-
-  function mailtoHref(subject, body) {
-    let href =
-      "mailto:" +
-      CONTACT_EMAIL +
-      "?subject=" +
-      encodeURIComponent(subject);
-    if (body) href += "&body=" + encodeURIComponent(body);
-    return href;
-  }
+  const SEND_ERROR =
+    "We could not send your application. Please try again, or call or text (313) 910-8454.";
 
   const menuBtn = document.querySelector(".menu-btn");
   const nav = document.getElementById("site-nav");
@@ -131,24 +122,11 @@
     form.reset();
   }
 
-  function openMailto(lead) {
-    window.location.href = mailtoHref(
-      "Coaching inquiry: Coaching Lead",
-      leadMessage(lead) +
-        "\nName: " +
-        lead.name +
-        "\nEmail: " +
-        lead.email +
-        "\nPhone: " +
-        lead.phone
-    );
-  }
-
   async function postLead(lead) {
     const controller = new AbortController();
     const timer = setTimeout(function () {
       controller.abort();
-    }, 8000);
+    }, 20000);
     try {
       const response = await fetch(leadEndpoint, {
         method: "POST",
@@ -187,14 +165,7 @@
         showThanks(form);
         return;
       } catch (err) {
-        openMailto(lead);
-        showStatus(
-          form,
-          "We could not send that just now. Your email app should open so you can send it to " +
-            CONTACT_EMAIL +
-            ".",
-          false
-        );
+        showStatus(form, SEND_ERROR, false);
       } finally {
         if (button) button.disabled = false;
       }

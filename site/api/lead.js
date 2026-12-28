@@ -1,6 +1,10 @@
 const MAX_BODY = 16 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_POSTS = 8;
+const DEFAULT_LEAD_ENDPOINT_URL =
+  "https://services.leadconnectorhq.com/hooks/Ybepb5fnE0QZrT73PK9R/webhook-trigger/a3501f94-2ed3-5395-bf8c-641b09f8ed21";
+const DEFAULT_FORMSUBMIT_URL =
+  "https://formsubmit.co/ajax/prestige.arisma@gmail.com";
 const hits = new Map();
 
 function clean(value, max) {
@@ -149,9 +153,22 @@ function leadPayload(lead) {
   };
 }
 
-async function forwardLead(lead) {
-  const endpoint = String(process.env.LEAD_ENDPOINT_URL || "").trim();
-  if (!/^https:\/\//i.test(endpoint)) return null;
+function httpsUrl(value, fallback) {
+  const endpoint = String(value || fallback || "").trim();
+  if (/^https:\/\//i.test(endpoint)) return endpoint;
+  if (/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(endpoint)) return endpoint;
+  return "";
+}
+
+function leadEndpoint() {
+  return httpsUrl(process.env.LEAD_ENDPOINT_URL, DEFAULT_LEAD_ENDPOINT_URL);
+}
+
+function formSubmitEndpoint() {
+  return httpsUrl(process.env.FORMSUBMIT_URL, DEFAULT_FORMSUBMIT_URL);
+}
+
+async function postJson(endpoint, payload) {
   const controller = new AbortController();
   const timer = setTimeout(function () {
     controller.abort();
@@ -159,14 +176,59 @@ async function forwardLead(lead) {
   try {
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(leadPayload(lead)),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    return response.ok;
+    return response;
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function forwardLead(lead) {
+  const endpoint = leadEndpoint();
+  if (!endpoint) return false;
+  const response = await postJson(endpoint, leadPayload(lead));
+  return response.ok;
+}
+
+async function sendFormSubmit(lead) {
+  const endpoint = formSubmitEndpoint();
+  if (!endpoint) return false;
+  const response = await postJson(endpoint, {
+    name: lead.name,
+    email: lead.email,
+    phone: lead.phone,
+    businessName: lead.businessName,
+    automateFirst: lead.automateFirst,
+    preferredContact: lead.preferredContact,
+    paymentOption: lead.paymentOption,
+    contactConsent: "yes",
+    _subject: "New coaching application: " + lead.name,
+    _template: "table",
+    _captcha: "false",
+  });
+  if (!response.ok) return false;
+  const text = await response.text();
+  if (!text) return true;
+  try {
+    const data = JSON.parse(text);
+    if (data && (data.success === false || data.success === "false")) return false;
+  } catch (err) {
+    return true;
+  }
+  return true;
+}
+
+async function deliverLead(lead) {
+  const results = await Promise.allSettled([forwardLead(lead), sendFormSubmit(lead)]);
+  return results.some(function (result) {
+    return result.status === "fulfilled" && result.value === true;
+  });
 }
 
 module.exports = async function handler(req, res) {
@@ -202,11 +264,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const sent = await forwardLead(checked.lead);
-    if (sent === null) {
-      sendJson(res, 503, { ok: false });
-      return;
-    }
+    const sent = await deliverLead(checked.lead);
     sendJson(res, sent ? 200 : 502, { ok: sent });
   } catch (err) {
     sendJson(res, 502, { ok: false });

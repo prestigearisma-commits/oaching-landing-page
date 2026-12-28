@@ -8,7 +8,7 @@ The month is $1,500. Applicants choose to pay in full or in 4 weekly payments of
 
 ## Lead form
 
-The form posts to `/api/lead`. The server forwards that request to the Lyte-X inbound webhook in the `LEAD_ENDPOINT_URL` environment variable, using the same JSON shape the Prestige Financial website uses, labeled as a Coaching Lead from the Coaching landing page. If that variable is empty, or the post fails, the form falls back to email at `prestige.arisma@gmail.com`.
+The form posts to `/api/lead`. The server sends the application to the owner's email through FormSubmit and also posts the same Coaching Lead JSON to the Lyte-X inbound webhook. The webhook URL comes from `LEAD_ENDPOINT_URL` when that variable is set, and otherwise from the site's default webhook. The application counts as sent if either delivery succeeds. If both fail, the page asks the applicant to try again or call or text (313) 910-8454.
 
 ## Local preview
 
@@ -17,4 +17,4 @@ npm run build
 PORT=8000 npm start
 ```
 
-Set `LEAD_ENDPOINT_URL` to the Lyte-X inbound webhook when you want local submissions to reach the CRM. The page still opens when that variable is unset.
+Set `LEAD_ENDPOINT_URL` to override the default Lyte-X inbound webhook. Set `FORMSUBMIT_URL` to override the FormSubmit address. The page still opens when those variables are unset.
