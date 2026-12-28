@@ -137,6 +137,50 @@ html.sale-on .sale-banner {
   font-weight: 800;
 }
 
+.sale-hero-headline {
+  margin: 14px 0 0;
+  color: var(--pink-2);
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sale-hero-sub {
+  margin: 12px 0 0;
+  max-width: 38rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sale-badge {
+  display: none;
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4d8d, #b44dff);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html.sale-on .sale-badge {
+  display: inline-flex;
+}
+
+.sale-reminder {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 107, 168, 0.45);
+  background: rgba(255, 77, 141, 0.12);
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .sale-countdown {
   padding: 3px 10px;
   border-radius: 999px;
@@ -286,8 +330,14 @@ html.sale-on .section {
 .header-cta {
   display: inline-flex;
   min-height: 42px;
-  padding: 8px 14px;
-  font-size: 0.78rem;
+  padding: 8px 12px;
+  font-size: 0.72rem;
+}
+
+html.sale-on .header-cta {
+  white-space: normal;
+  line-height: 1.15;
+  max-width: 9.5rem;
 }
 
 .hero {
